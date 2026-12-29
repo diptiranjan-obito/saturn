@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>The Saturn Expedition</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d0f2b;--plum:#2a1b4d;--lav:#b9a7e8;--gold:#d9c08a;--ivory:#f6f0e2}
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--navy);color:var(--ivory);font:500 16px Nunito,sans-serif;touch-action:none}
+canvas{display:block;position:fixed;inset:0}
+h1,h2{font-family:Marcellus,serif;font-weight:400;color:var(--gold)}
+button{font:700 15px Nunito,sans-serif;color:var(--ivory);background:#2a1b4dcc;border:1px solid var(--lav);border-radius:30px;min-width:52px;min-height:48px;padding:0 16px;touch-action:none}
+.panel{position:fixed;z-index:5;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92vw,420px);max-height:72vh;overflow:auto;touch-action:pan-y;padding:22px;text-align:center;background:#141238ee;border:1px solid var(--gold);border-radius:22px}
+.panel p{margin:12px 0;white-space:pre-wrap;line-height:1.55}
+[hidden]{display:none!important}
+#hud button,#joy,#info{position:fixed;z-index:2}
+#top{position:fixed;z-index:2;top:calc(10px + env(safe-area-inset-top));right:10px;display:flex;gap:6px}
+#top button{position:static!important;padding:0 12px}
+#info{left:12px;top:calc(70px + env(safe-area-inset-top));color:var(--lav);pointer-events:none}
+#joy{left:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;border:1px solid var(--lav);background:#2a1b4d66}
+#knob{position:absolute;left:37px;top:37px;width:48px;height:48px;border-radius:50%;background:var(--gold)}
+#up{right:22px;bottom:calc(92px + env(safe-area-inset-bottom))}
+#down{right:22px;bottom:calc(30px + env(safe-area-inset-bottom))}
+#frame{position:fixed;inset:0;pointer-events:none;border:14px solid #e6c9a0;border-bottom-width:70px;border-radius:44px;box-shadow:inset 0 0 0 3px var(--lav),inset 0 0 50px #0008}
+#count{position:fixed;inset:0;display:grid;place-items:center;font:96px Marcellus,serif;color:var(--gold);pointer-events:none}
+</style></head><body>
+<div id="frame" hidden></div><div id="count"></div>
+<div class="panel" id="start"><h1>The Saturn Expedition</h1><p>Incoming transmission.
+Welcome aboard, Commander Trisha. Little Cappyy is ready.</p><p id="intro"></p><button id="go">Begin the mission</button></div>
+<div id="hud" hidden>
+ <div id="top"><button id="cam">View</button><button id="auto">To Saturn</button><button id="arch">Archive</button><button id="mute">Sound on</button></div>
+ <div id="info"></div><div id="joy"><div id="knob"></div></div>
+ <button id="up">Rise</button><button id="down">Dive</button>
+</div>
+<div class="panel" id="modal" hidden><h2 id="mt"></h2><p id="mm"></p><div id="list"></div><button id="close">Keep flying</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="./js/main.js"></script>
+</body></html>
